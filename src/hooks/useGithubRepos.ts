@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { githubConfig } from '../data/portfolioData'
 import type { GithubRepo } from '../types'
 
@@ -6,6 +6,7 @@ export default function useGithubRepos() {
   const [repos, setRepos] = useState<GithubRepo[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const fetchRepos = async () => {
@@ -35,7 +36,14 @@ export default function useGithubRepos() {
     }
 
     fetchRepos()
+  }, [attempt])
+
+  const retry = useCallback(() => {
+    setRepos([])
+    setError(null)
+    setLoading(true)
+    setAttempt((value) => value + 1)
   }, [])
 
-  return { repos, loading, error }
+  return { repos, loading, error, retry }
 }

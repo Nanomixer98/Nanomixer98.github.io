@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section-padding">
       <div className="mx-auto max-w-[960px]">
-        <div className="rounded-2xl border-[3px] border-[#111] bg-[var(--yellow)] p-8 text-[#111] shadow-[8px_8px_0_#111] md:p-14">
+        <div className="nb-focus-ink rounded-2xl border-[3px] border-[#111] bg-[var(--yellow)] p-8 text-[#111] shadow-[8px_8px_0_#111] md:p-14">
           <div className="mb-5 flex items-center gap-3">
             <span
               aria-hidden="true"

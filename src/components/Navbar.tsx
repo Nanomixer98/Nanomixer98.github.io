@@ -1,5 +1,5 @@
 import { Download, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { personalInfo } from '../data/portfolioData'
 import { trackEvent } from '../hooks/useAnalytics'
 import { useLanguage } from '../hooks/useLanguage'
@@ -17,7 +17,22 @@ const navKeys = [
 
 export default function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { t } = useLanguage()
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [mobileOpen])
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 h-16 border-b-2 border-[var(--line)] bg-[var(--paper)]">
@@ -69,6 +84,7 @@ export default function Navbar({ dark, onToggle }: { dark: boolean; onToggle: ()
           <LanguageTabs />
           <ThemeToggle dark={dark} onToggle={onToggle} />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
             className="nb-icon-button cursor-pointer"

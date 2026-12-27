@@ -15,7 +15,7 @@ export default function Footer() {
 
         <Link
           to={{ pathname: '/privacy', search }}
-          className="text-sm font-medium underline-offset-4 transition-colors duration-150 hover:underline"
+          className="inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 transition-colors duration-150 hover:underline"
         >
           {t('footer.privacy')}
         </Link>

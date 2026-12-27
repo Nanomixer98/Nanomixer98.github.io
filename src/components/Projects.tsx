@@ -1,4 +1,4 @@
-import { ExternalLink, GitFork, Star } from 'lucide-react'
+import { ExternalLink, GitFork, RefreshCw, Star } from 'lucide-react'
 import { githubConfig } from '../data/portfolioData'
 import { trackEvent } from '../hooks/useAnalytics'
 import useGithubRepos from '../hooks/useGithubRepos'
@@ -33,7 +33,7 @@ function ProjectCard({ repo }: { repo: GithubRepo }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('project-click', { repo: repo.name })}
-              className="underline-offset-4 transition-colors duration-150 hover:underline"
+              className="inline-block py-1 underline-offset-4 transition-colors duration-150 hover:underline"
             >
               {repo.name}
             </a>
@@ -110,7 +110,7 @@ function ProjectSkeletons() {
 }
 
 export default function Projects() {
-  const { repos, loading, error } = useGithubRepos()
+  const { repos, loading, error, retry } = useGithubRepos()
   const { t } = useLanguage()
 
   return (
@@ -125,8 +125,33 @@ export default function Projects() {
         {loading && <ProjectSkeletons />}
 
         {error && (
-          <div className="nb-card max-w-2xl p-6 md:p-8" role="alert">
-            <p className="text-sm font-medium">{t('projects.error')}</p>
+          <div className="nb-card max-w-2xl p-6 md:p-8">
+            <p role="alert" className="text-sm font-medium">
+              {t('projects.error')}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={retry}
+                className="nb-button nb-button-primary"
+                data-cuelume-press
+                data-cuelume-release
+              >
+                <RefreshCw size={18} strokeWidth={1.75} />
+                {t('projects.retry')}
+              </button>
+              <a
+                href={`https://github.com/${githubConfig.username}?tab=repositories`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nb-button nb-button-secondary"
+                data-cuelume-press
+                data-cuelume-release
+              >
+                {t('projects.viewAll')}
+                <ExternalLink size={18} strokeWidth={1.75} />
+              </a>
+            </div>
           </div>
         )}
 

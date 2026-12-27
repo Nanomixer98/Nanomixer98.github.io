@@ -11,25 +11,34 @@ import SectionHeading from './ui/SectionHeading'
 
 const COLLAPSED_COUNT = 12
 
-function getLevel(weight: number) {
+type Level = 'advanced' | 'intermediate' | 'familiar'
+
+function getLevel(weight: number): Level {
   if (weight >= 4) return 'advanced'
   if (weight === 3) return 'intermediate'
   return 'familiar'
 }
 
-const levelMarker: Record<string, string> = {
-  advanced: 'bg-[var(--lime)]',
-  intermediate: 'bg-[var(--yellow)]',
-  familiar: 'bg-[var(--pink)]',
+const levels: Record<Level, { marker: string; labelKey: string }> = {
+  advanced: {
+    marker: 'rounded-[3px] bg-[var(--lime)]',
+    labelKey: 'skills.advanced',
+  },
+  intermediate: {
+    marker: 'rounded-full bg-[var(--yellow)]',
+    labelKey: 'skills.intermediate',
+  },
+  familiar: {
+    marker: 'rotate-45 rounded-[2px] bg-[var(--pink)]',
+    labelKey: 'skills.familiar',
+  },
 }
 
-function SkillLevel({ weight }: { weight: number }) {
-  const level = getLevel(weight)
-
+function SkillLevel({ level }: { level: Level }) {
   return (
     <span
       aria-hidden="true"
-      className={`h-2.5 w-2.5 shrink-0 rounded-[3px] border border-[var(--line)] ${levelMarker[level]}`}
+      className={`h-2.5 w-2.5 shrink-0 border border-[var(--line)] ${levels[level].marker}`}
     />
   )
 }
@@ -56,12 +65,17 @@ function SkillCard({
       </div>
 
       <div className="flex flex-1 flex-wrap content-start gap-2">
-        {visibleSkills.map((skill) => (
-          <span key={skill.name} className="nb-chip">
-            {skill.name}
-            <SkillLevel weight={skill.weight} />
-          </span>
-        ))}
+        {visibleSkills.map((skill) => {
+          const level = getLevel(skill.weight)
+
+          return (
+            <span key={skill.name} className="nb-chip">
+              {skill.name}
+              <span className="sr-only">, {t(levels[level].labelKey)}</span>
+              <SkillLevel level={level} />
+            </span>
+          )
+        })}
       </div>
 
       {canCollapse && (
@@ -92,11 +106,10 @@ export default function Skills() {
     { title: t('skills.tools'), icon: Wrench, skills: skillsTools },
   ]
 
-  const legendItems = [
-    { labelKey: 'skills.advanced', marker: levelMarker.advanced },
-    { labelKey: 'skills.intermediate', marker: levelMarker.intermediate },
-    { labelKey: 'skills.familiar', marker: levelMarker.familiar },
-  ]
+  const legendItems = (['advanced', 'intermediate', 'familiar'] as const).map((level) => ({
+    labelKey: levels[level].labelKey,
+    marker: levels[level].marker,
+  }))
 
   return (
     <section id="skills" className="section-padding">
@@ -112,7 +125,7 @@ export default function Skills() {
             <div key={labelKey} className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className={`h-2.5 w-2.5 rounded-[3px] border border-[var(--line)] ${marker}`}
+                className={`h-2.5 w-2.5 border border-[var(--line)] ${marker}`}
               />
               {t(labelKey)}
             </div>

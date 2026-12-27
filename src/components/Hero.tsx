@@ -27,13 +27,8 @@ function EngineerCard() {
 
   return (
     <div className="nb-panel nb-enter nb-enter-late w-full max-w-[480px] overflow-hidden lg:justify-self-end">
-      <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--line)] bg-[var(--raised)] px-5 py-3">
+      <div className="border-b-2 border-[var(--line)] bg-[var(--raised)] px-5 py-3">
         <span className="text-sm font-semibold">{t('hero.card.label')}</span>
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm border border-[var(--line)] bg-[var(--yellow)]" />
-          <span className="h-2.5 w-2.5 rounded-sm border border-[var(--line)]" />
-          <span className="h-2.5 w-2.5 rounded-sm border border-[var(--line)]" />
-        </span>
       </div>
 
       <div className="p-5 md:p-6">
@@ -93,7 +88,7 @@ function EngineerCard() {
                 href={`https://github.com/${personalInfo.githubUsername}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-words underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
+                className="inline-block break-words py-3 underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
               >
                 {personalInfo.githubUsername}
               </a>
@@ -152,7 +147,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
             {socialLinks.map(({ href, label }) => (
               <a
                 key={label}
@@ -160,7 +155,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('social-click', { platform: label })}
-                className="underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
+                className="inline-flex min-h-11 items-center underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
               >
                 {label}
               </a>

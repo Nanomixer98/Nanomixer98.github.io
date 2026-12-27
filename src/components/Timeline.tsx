@@ -26,7 +26,8 @@ function TimelineItem({ item }: { item: TimelineItemData }) {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
+                  aria-label={`${item.company}, ${item.role}, ${item.date}`}
+                  className="inline-block py-1 underline decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--ink-soft)]"
                 >
                   {item.company}
                 </a>

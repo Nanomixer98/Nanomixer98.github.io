@@ -18,7 +18,7 @@
   --ink-muted: #6b6255;
   --line: #111111;
   --shadow: #111111;
-  --focus: #1d4ed8;
+  --focus: var(--ink);
 
   --yellow: #ffd23f;
   --pink: #ff5d8f;
@@ -41,7 +41,7 @@
   --ink-muted: #b0a694;
   --line: #fff7e6;
   --shadow: #fff7e6;
-  --focus: #93c5fd;
+  --focus: var(--cyan);
 }
 
 @layer base {
@@ -64,11 +64,6 @@
     color: #111111;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-  }
-
   ::-webkit-scrollbar {
     width: 10px;
   }
@@ -84,6 +79,12 @@
   }
 }
 
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  transition: none;
+}
+
 @utility section-padding {
   padding: 64px 16px;
 
@@ -94,6 +95,10 @@
   @media (min-width: 1280px) {
     padding: 112px 32px;
   }
+}
+
+@utility nb-focus-ink {
+  --focus: var(--accent-ink);
 }
 
 @utility nb-card {

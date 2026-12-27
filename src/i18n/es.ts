@@ -1,6 +1,8 @@
 export const es: Record<string, string> = {
   // Accesibilidad
   'a11y.language': 'Idioma',
+  'a11y.english': 'English',
+  'a11y.spanish': 'Español',
   'a11y.theme': 'Cambiar tema',
   'a11y.openMenu': 'Abrir menú',
   'a11y.closeMenu': 'Cerrar menú',
@@ -44,7 +46,8 @@ export const es: Record<string, string> = {
   'projects.title': 'Proyectos',
   'projects.subtitle': 'Proyectos open source de mi GitHub',
   'projects.error':
-    'No se pudieron cargar los proyectos. Intenta de nuevo más tarde.',
+    'No se pudieron cargar los proyectos desde GitHub. Intenta de nuevo o visítalos en GitHub.',
+  'projects.retry': 'Intentar de nuevo',
   'projects.empty': 'No hay proyectos para mostrar por ahora.',
   'projects.loading': 'Cargando proyectos',
   'projects.demo': 'Demo en vivo',

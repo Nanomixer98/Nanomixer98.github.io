@@ -1,5 +1,6 @@
-import { createContext, useState, useCallback, useMemo } from 'react'
+import { createContext, useCallback, useEffect, useMemo } from 'react'
 import type { ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { translations, DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../i18n'
 import type { Locale } from '../i18n'
 
@@ -11,9 +12,8 @@ export interface LanguageContextValue {
 
 export const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-function getInitialLocale(): Locale {
-  const params = new URLSearchParams(window.location.search)
-  const lang = params.get('lang')
+function getLocaleFromSearch(search: string): Locale {
+  const lang = new URLSearchParams(search).get('lang')
 
   if (lang && SUPPORTED_LOCALES.includes(lang as Locale)) {
     return lang as Locale
@@ -23,15 +23,31 @@ function getInitialLocale(): Locale {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(getInitialLocale)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const locale = getLocaleFromSearch(location.search)
 
-  const setLocale = useCallback((newLocale: Locale) => {
-    setLocaleState(newLocale)
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
 
-    const url = new URL(window.location.href)
-    url.searchParams.set('lang', newLocale)
-    window.history.replaceState({}, '', url.toString())
-  }, [])
+  const setLocale = useCallback(
+    (newLocale: Locale) => {
+      const params = new URLSearchParams(location.search)
+      params.set('lang', newLocale)
+      const search = params.toString()
+
+      navigate(
+        {
+          pathname: location.pathname,
+          search: search ? `?${search}` : '',
+          hash: location.hash,
+        },
+        { replace: true, state: location.state },
+      )
+    },
+    [location.hash, location.pathname, location.search, location.state, navigate],
+  )
 
   const t = useCallback(
     (key: string): string => {
