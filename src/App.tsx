@@ -1,6 +1,6 @@
-import { useEffect } from "react";
 import { bind } from "cuelume"
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react"
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom"
 import Background from './components/Background'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -24,14 +24,13 @@ function ScrollToTop() {
   return null
 }
 
-function Home() {
-  const { dark, toggle } = useTheme()
+function Home({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   useSectionTracking(['home', 'skills', 'timeline', 'projects', 'contact'])
 
   return (
-    <div className={`text-gray-900 dark:text-white transition-colors duration-300`}>
+    <div className="relative min-h-svh">
       <Background />
-      <Navbar dark={dark} onToggle={toggle} />
+      <Navbar dark={dark} onToggle={onToggle} />
       <main>
         <Hero />
         <Skills />
@@ -44,26 +43,26 @@ function Home() {
   )
 }
 
-function PrivacyPage() {
+function PrivacyPage({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   return (
-    <div className={`text-gray-900 dark:text-white transition-colors duration-300`}>
+    <div className="relative min-h-svh">
       <Background />
-      <main>
-        <Privacy />
-      </main>
+      <Privacy dark={dark} onToggle={onToggle} />
       <Footer />
     </div>
   )
 }
 
 export default function App() {
+  const { dark, toggle } = useTheme()
+
   return (
     <BrowserRouter>
       <LanguageProvider>
         <ScrollToTop />
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/" element={<Home dark={dark} onToggle={toggle} />} />
+          <Route path="/privacy" element={<PrivacyPage dark={dark} onToggle={toggle} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </LanguageProvider>

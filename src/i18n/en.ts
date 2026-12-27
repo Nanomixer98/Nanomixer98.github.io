@@ -1,4 +1,10 @@
 export const en: Record<string, string> = {
+  // Accessibility
+  'a11y.language': 'Language',
+  'a11y.theme': 'Toggle theme',
+  'a11y.openMenu': 'Open menu',
+  'a11y.closeMenu': 'Close menu',
+
   // Navbar
   'nav.home': 'Home',
   'nav.skills': 'Skills',
@@ -8,8 +14,15 @@ export const en: Record<string, string> = {
   'nav.resume': 'Resume',
 
   // Hero
-  'hero.greeting': "Hello, I'm",
-  'hero.scroll': 'Scroll',
+  'hero.kicker': 'Software engineer · Querétaro, MX',
+  'hero.role': 'Software Engineer',
+  'hero.location': 'Querétaro, MX',
+  'hero.viewProjects': 'View projects',
+  'hero.downloadCv': 'Download CV',
+  'hero.card.label': 'Engineer card',
+  'hero.card.current': 'Current',
+  'hero.card.stack': 'Core stack',
+  'hero.card.location': 'Based in',
 
   // Skills
   'skills.title': 'Skills',
@@ -31,13 +44,16 @@ export const en: Record<string, string> = {
   'projects.title': 'Projects',
   'projects.subtitle': 'Open source projects from my GitHub',
   'projects.error': 'Could not load projects. Please try again later.',
+  'projects.empty': 'No projects to show right now.',
+  'projects.loading': 'Loading projects',
+  'projects.demo': 'Live demo',
   'projects.viewAll': 'View all on GitHub',
 
   // Contact
-  'contact.title': "Let's Work Together",
+  'contact.title': "Let's work together",
   'contact.subtitle':
-    'If you liked my profile or would like to know more about me, feel free to contact me!',
-  'contact.cta': 'Say Hello',
+    'If you liked my profile or would like to know more about me, feel free to get in touch.',
+  'contact.cta': 'Say hello',
 
   // Footer
   'footer.privacy': 'Privacy Notice',

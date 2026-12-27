@@ -1,4 +1,10 @@
 export const es: Record<string, string> = {
+  // Accesibilidad
+  'a11y.language': 'Idioma',
+  'a11y.theme': 'Cambiar tema',
+  'a11y.openMenu': 'Abrir menú',
+  'a11y.closeMenu': 'Cerrar menú',
+
   // Navbar
   'nav.home': 'Inicio',
   'nav.skills': 'Habilidades',
@@ -8,8 +14,15 @@ export const es: Record<string, string> = {
   'nav.resume': 'Currículum',
 
   // Hero
-  'hero.greeting': 'Hola, soy',
-  'hero.scroll': 'Deslizar',
+  'hero.kicker': 'Ingeniero de software · Querétaro, MX',
+  'hero.role': 'Ingeniero de software',
+  'hero.location': 'Querétaro, MX',
+  'hero.viewProjects': 'Ver proyectos',
+  'hero.downloadCv': 'Descargar CV',
+  'hero.card.label': 'Tarjeta de ingeniero',
+  'hero.card.current': 'Actual',
+  'hero.card.stack': 'Stack principal',
+  'hero.card.location': 'Ubicación',
 
   // Skills
   'skills.title': 'Habilidades',
@@ -32,13 +45,16 @@ export const es: Record<string, string> = {
   'projects.subtitle': 'Proyectos open source de mi GitHub',
   'projects.error':
     'No se pudieron cargar los proyectos. Intenta de nuevo más tarde.',
+  'projects.empty': 'No hay proyectos para mostrar por ahora.',
+  'projects.loading': 'Cargando proyectos',
+  'projects.demo': 'Demo en vivo',
   'projects.viewAll': 'Ver todos en GitHub',
 
   // Contact
-  'contact.title': 'Trabajemos Juntos',
+  'contact.title': 'Trabajemos juntos',
   'contact.subtitle':
-    '¡Si te gustó mi perfil o te gustaría saber más sobre mí, no dudes en contactarme!',
-  'contact.cta': 'Envia un saludod',
+    'Si te gustó mi perfil o te gustaría saber más sobre mí, no dudes en contactarme.',
+  'contact.cta': 'Enviar saludo',
 
   // Footer
   'footer.privacy': 'Aviso de Privacidad',
