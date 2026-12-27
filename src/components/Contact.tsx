@@ -1,58 +1,51 @@
-import { motion } from "framer-motion";
-import { HiOutlineMail } from "react-icons/hi";
-import { personalInfo } from "../data/portfolioData";
-import { trackEvent } from "../hooks/useAnalytics";
-import { useLanguage } from "../hooks/useLanguage";
+import { Mail } from 'lucide-react'
+import { personalInfo } from '../data/portfolioData'
+import { trackEvent } from '../hooks/useAnalytics'
+import { useLanguage } from '../hooks/useLanguage'
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t } = useLanguage()
 
   return (
     <section id="contact" className="section-padding">
-      <div className="max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glass p-10 md:p-16 text-center"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="inline-flex p-4 md:mr-4 rounded-2xl bg-gradient-to-br from-emerald-600/20 to-amber-600/20 border border-black/5 dark:border-white/10 mb-6"
-          >
-            <HiOutlineMail className="text-3xl text-emerald-600 dark:text-emerald-400" />
-          </motion.div>
+      <div className="mx-auto max-w-[960px]">
+        <div className="nb-focus-ink rounded-2xl border-[3px] border-[#111] bg-[var(--yellow)] p-8 text-[#111] shadow-[8px_8px_0_#111] md:p-14">
+          <div className="mb-5 flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="inline-flex h-8 min-w-10 items-center justify-center rounded-md border-2 border-[#111] bg-[#fff7e6] px-2 font-display text-sm font-bold text-[#111] shadow-[2px_2px_0_#111] tabular-nums"
+            >
+              04
+            </span>
+            <span aria-hidden="true" className="h-0.5 w-10 bg-[#111]" />
+          </div>
 
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text inline-block mb-4">
-            {t("contact.title")}
+          <h2 className="max-w-2xl font-display text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+            {t('contact.title')}
           </h2>
 
-          <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-8 leading-relaxed">
-            {t("contact.subtitle")}
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#2b2315] md:text-lg">
+            {t('contact.subtitle')}
           </p>
 
-          <motion.a
-            href={`mailto:${personalInfo.email}`}
-            onClick={() => trackEvent("contact-click", { action: "say-hello" })}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-600 text-white font-semibold text-base hover:opacity-90 transition-opacity"
-            data-cuelume-press
-            data-cuelume-release
-          >
-            <HiOutlineMail className="text-xl" />
-            {t("contact.cta")}
-          </motion.a>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href={`mailto:${personalInfo.email}`}
+              onClick={() => trackEvent('contact-click', { action: 'say-hello' })}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border-2 border-[#111] bg-[#fff7e6] px-5 text-sm font-semibold text-[#111] shadow-[4px_4px_0_#111] transition-[transform,box-shadow,background-color] duration-150 ease-[var(--ease-out)] hover:bg-white active:translate-x-1 active:translate-y-1 active:shadow-none"
+              data-cuelume-press
+              data-cuelume-release
+            >
+              <Mail size={18} strokeWidth={1.75} />
+              {t('contact.cta')}
+            </a>
 
-          <p className="text-gray-400 dark:text-gray-500 text-sm mt-5">
-            {personalInfo.email}
-          </p>
-        </motion.div>
+            <p className="break-all text-sm font-medium text-[#2b2315] tabular-nums">
+              {personalInfo.email}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
-  );
+  )
 }

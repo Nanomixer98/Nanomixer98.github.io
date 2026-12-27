@@ -23,7 +23,7 @@ export const timeline: TimelineItemData[] = [
     url: 'https://www.storicard.com/',
     role: 'Sr. Software Engineer',
     date: 'Aug 2025 - Present',
-    side: 'left',
+    type: 'work',
     tags: [
       'Spec Driven Development (Spec-Kit and OpenSpec)',
       'Claude Code',
@@ -39,7 +39,7 @@ export const timeline: TimelineItemData[] = [
     url: 'https://www.storicard.com/',
     role: 'Software Engineer',
     date: 'Jun 2023 - Aug 2025',
-    side: 'left',
+    type: 'work',
     tags: [
       'TypeScript',
       'Vue.js (Composition API, Pinia)',
@@ -57,7 +57,7 @@ export const timeline: TimelineItemData[] = [
     url: 'https://www.storicard.com/',
     role: 'Software Developer Jr.',
     date: 'Mar 2022 - Jun 2023',
-    side: 'left',
+    type: 'work',
     tags: [
       'Python',
       'AWS (Lambda, ECS, ECR, API Gateway, CloudWatch, CloudFormation)',
@@ -76,7 +76,7 @@ export const timeline: TimelineItemData[] = [
     url: 'https://www.harmanbymexico.com/',
     role: 'Full-stack Developer Jr.',
     date: 'Nov 2020 - Mar 2022',
-    side: 'right',
+    type: 'work',
     tags: [
       'PHP',
       'Symfony 3',
@@ -95,7 +95,7 @@ export const timeline: TimelineItemData[] = [
     url: 'https://queretaro.tecnm.mx/',
     role: 'Computer Systems Engineering',
     date: 'Aug 2016 - May 2021',
-    side: 'left',
+    type: 'education',
     tags: ['Angular', 'TypeScript', 'HTML/CSS', 'MySQL'],
   },
 ];

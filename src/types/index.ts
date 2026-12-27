@@ -1,4 +1,4 @@
-import type { IconType } from 'react-icons'
+import type { LucideIcon } from 'lucide-react'
 
 export interface PersonalInfo {
   name: string;
@@ -15,7 +15,7 @@ export interface TimelineItemData {
   url: string;
   role: string;
   date: string;
-  side: 'left' | 'right';
+  type: 'work' | 'education';
   tags: string[];
 }
 
@@ -26,7 +26,7 @@ export interface Skill {
 
 export interface SkillCategory {
   title: string;
-  icon: IconType;
+  icon: LucideIcon;
   skills: Skill[];
 }
 

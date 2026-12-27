@@ -1,6 +1,10 @@
+import { ArrowLeft } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { personalInfo } from '../data/portfolioData'
 import { useLanguage } from '../hooks/useLanguage'
+import BrandMark from './ui/BrandMark'
+import LanguageTabs from './ui/LanguageTabs'
+import ThemeToggle from './ui/ThemeToggle'
 
 const SECTIONS: Array<[string, string]> = [
   ['privacy.intro.title', 'privacy.intro.body'],
@@ -14,81 +18,70 @@ const SECTIONS: Array<[string, string]> = [
   ['privacy.changes.title', 'privacy.changes.body'],
 ]
 
-export default function Privacy() {
-  const { t, locale, setLocale } = useLanguage()
+export default function Privacy({
+  dark,
+  onToggle,
+}: {
+  dark: boolean
+  onToggle: () => void
+}) {
+  const { t } = useLanguage()
   const { search } = useLocation()
 
   return (
     <>
-      <header className="glass py-3">
-        <div className="max-w-3xl mx-auto px-4 md:px-8 flex items-center justify-between">
+      <header className="sticky top-0 z-40 border-b-2 border-[var(--line)] bg-[var(--paper)]">
+        <div className="mx-auto flex h-16 max-w-[960px] items-center justify-between gap-4 px-4 md:px-8">
           <Link
             to={{ pathname: '/', search }}
-            className="text-xl font-bold gradient-text"
+            className="inline-flex items-center gap-3 rounded-lg"
             aria-label={t('privacy.back')}
           >
-            AN
+            <BrandMark />
+            <span className="hidden text-sm font-medium sm:inline">{t('privacy.back')}</span>
           </Link>
 
-          <div
-            className="flex items-center rounded-lg border border-black/10 dark:border-white/10 overflow-hidden"
-            role="tablist"
-            aria-label="Language"
-          >
-            {(['en', 'es'] as const).map((l) => (
-              <button
-                key={l}
-                role="tab"
-                aria-selected={locale === l}
-                onClick={() => setLocale(l)}
-                className={`px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
-                  locale === l
-                    ? 'bg-gradient-to-r from-emerald-600 to-amber-600 text-white'
-                    : 'text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-black/5 dark:hover:bg-white/5'
-                }`}
-              >
-                {l}
-              </button>
-            ))}
+          <div className="flex items-center gap-3">
+            <LanguageTabs />
+            <ThemeToggle dark={dark} onToggle={onToggle} />
           </div>
         </div>
       </header>
 
-      <section className="section-padding">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-10">
-            <h1 className="text-3xl md:text-4xl font-bold gradient-text inline-block mb-2">
-              {t('privacy.title')}
-            </h1>
-            <p className="text-sm text-gray-400 dark:text-gray-500">
-              {t('privacy.updated')}
-            </p>
-          </div>
+      <main className="mx-auto max-w-[960px] px-4 py-12 md:px-8 md:py-16">
+        <div className="mb-10 max-w-2xl border-b-2 border-[var(--line)] pb-8">
+          <p className="mb-3 text-sm font-medium text-[var(--ink-soft)]">
+            {t('privacy.updated')}
+          </p>
+          <h1 className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.02em]">
+            {t('privacy.title')}
+          </h1>
+        </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {SECTIONS.map(([titleKey, bodyKey]) => (
-            <article key={titleKey} className="glass p-6 md:p-8">
-              <h2 className="text-lg font-semibold mb-3">{t(titleKey)}</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed whitespace-pre-line">
+            <article key={titleKey} className="nb-card p-6 md:p-8">
+              <h2 className="mb-3 font-display text-lg font-bold leading-snug">
+                {t(titleKey)}
+              </h2>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-[var(--ink-soft)]">
                 {t(bodyKey)}
               </p>
             </article>
           ))}
         </div>
 
-        <div className="text-center mt-10">
+        <div className="mt-10 flex flex-col items-start gap-4">
           <Link
             to={{ pathname: '/', search }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl glass glass-hover text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white font-medium"
+            className="nb-button nb-button-secondary"
           >
-            &larr; {t('privacy.back')}
+            <ArrowLeft size={18} strokeWidth={1.75} />
+            {t('privacy.back')}
           </Link>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-5">
-            {personalInfo.email}
-          </p>
+          <p className="text-sm text-[var(--ink-muted)]">{personalInfo.email}</p>
         </div>
-      </div>
-    </section>
+      </main>
     </>
   )
 }
